@@ -94,15 +94,9 @@ align-self: flex-end;
 
 <h1 class="title">Messages</h1>
 
-<div class="message">
+<div class="message template">
 
 <p class="content">Username: Bob?</p>
-
-</div>
-
-<div class="message response">
-
-<p class="content">Bob: yeah?</p>
 
 </div>
 
@@ -126,6 +120,19 @@ function joinChat(){
 
 }
 
+function createMessage(isOwn){
+
+	const msg = document.querySelector(".message.template").cloneNode(true);
+	msg.classList.remove("template");
+	if(isOwn){
+
+		msg.classList.add("response");
+		
+	}
+
+}
+
 </script>
+
 
 </html>
